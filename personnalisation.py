@@ -18,4 +18,5 @@ COULEURS = {
     "Violet": "#8e44ad",
     "Orange": "#ff8c00",
 }
-FORMES = ("Carré", "Rond")
+FORMES = ("Carré", "Rond", "Triangle", "Losange", "Étoile", "Cœur", "Cible")
+

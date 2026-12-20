@@ -39,3 +39,30 @@ def logo(canvas):
     canvas.create_polygon(57, 56, 76, 75, 67, 76, 64, 83, 53, 61,
                           fill="#fffaf0", outline="#253b80", width=2)
 
+def triangle(canvas, x, y, taille, couleur):
+    """Dessine un triangle pointé vers le haut."""
+    points = (x + taille / 2, y, x + taille, y + taille, x, y + taille)
+    return canvas.create_polygon(points, fill=couleur, outline="")
+
+
+def losange(canvas, x, y, taille, couleur):
+    """Dessine un losange."""
+    points = (x + taille / 2, y, x + taille, y + taille / 2,
+              x + taille / 2, y + taille, x, y + taille / 2)
+    return canvas.create_polygon(points, fill=couleur, outline="")
+
+
+def coeur(canvas, x, y, taille, couleur):
+    """Dessine un cœur à partir d'un polygone lissé."""
+    points = (x + taille / 2, y + taille * 0.94,
+              x + taille * 0.08, y + taille * 0.55,
+              x + taille * 0.06, y + taille * 0.30,
+              x + taille * 0.22, y + taille * 0.10,
+              x + taille * 0.40, y + taille * 0.10,
+              x + taille / 2, y + taille * 0.28,
+              x + taille * 0.60, y + taille * 0.10,
+              x + taille * 0.78, y + taille * 0.10,
+              x + taille * 0.94, y + taille * 0.30,
+              x + taille * 0.92, y + taille * 0.55)
+    return canvas.create_polygon(points, fill=couleur, outline="", smooth=True)
+

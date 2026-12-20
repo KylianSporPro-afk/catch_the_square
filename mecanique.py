@@ -4,7 +4,9 @@ import random
 
 def position_aleatoire(largeur, hauteur, taille):
     """Renvoie le coin supérieur gauche d'une cible qui reste dans la zone."""
-    return random.randint(0, largeur - taille), random.randint(0, hauteur - taille)
+    max_x = max(0, largeur - taille)
+    max_y = max(0, hauteur - taille)
+    return random.randint(0, max_x), random.randint(0, max_y)
 
 
 def cible_touchee(canvas, cible, x, y):
@@ -14,3 +16,4 @@ def cible_touchee(canvas, cible, x, y):
 
 def record_battu(score, ancien_record):
     return score > ancien_record
+

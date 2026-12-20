@@ -161,3 +161,13 @@ Une classe regroupe les données et les actions d’une partie. `self` désigne 
 
 Dans `interface.py`, `_construire_accueil`, `_construire_jeu` et `_construire_fin` sont des méthodes internes à la classe. Le `_` au début signale qu’elles servent à organiser la classe et ne sont pas prévues comme commandes principales à appeler depuis le reste du programme.
 
+
+## Formes de cible
+
+Le menu propose Carré, Rond, Triangle, Losange, Étoile, Cœur et Cible. Les formes géométriques et le cœur utilisent la couleur choisie. La cible concentrique utilise son propre motif rouge et blanc; le menu Couleur se désactive automatiquement tant qu’elle est sélectionnée.
+
+Les dessins Triangle, Losange et Cœur sont définis dans `formes.py`. Pour ajouter une autre forme, ajoute son nom à `FORMES` dans `personnalisation.py`, crée si besoin une fonction de dessin dans `formes.py`, puis ajoute son cas dans `Jeu.demarrer` de `interface.py`.
+
+## Taille de la fenêtre
+
+La fenêtre peut être redimensionnée normalement. Le bouton « Plein écran (F11) » ou la touche F11 active et quitte le plein écran; Échap le quitte également. La zone de jeu s’agrandit avec la fenêtre et les positions aléatoires utilisent ses dimensions actuelles. Si la fenêtre est réduite pendant une partie, la cible est replacée au besoin pour rester visible.
