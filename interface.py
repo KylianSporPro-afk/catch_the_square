@@ -169,14 +169,15 @@ class Jeu:
 
     def placer_cible(self, x, y):
         """Place tous les éléments d’une cible au même endroit."""
-        if isinstance(self.cible, list):
-            ancien_x, ancien_y = self.position_cible
-            dx, dy = x - ancien_x, y - ancien_y
-            for identifiant in self.cible:
-                self.canvas.move(identifiant, dx, dy)
-        else:
-            self.canvas.coords(self.cible, x, y, x + self.taille, y + self.taille)
+        ancien_x, ancien_y = self.position_cible
+        dx, dy = x - ancien_x, y - ancien_y
+        for identifiant in self.identifiants_cible():
+            self.canvas.move(identifiant, dx, dy)
         self.position_cible = (x, y)
+
+    def identifiants_cible(self):
+        """Renvoie toujours une liste d'identifiants (une cible peut en avoir plusieurs)."""
+        return self.cible if isinstance(self.cible, list) else [self.cible]
 
     def redimensionner(self, evenement):
         """Garde la cible visible quand la fenêtre change de taille."""
@@ -191,16 +192,12 @@ class Jeu:
         largeur, hauteur = self.dimensions_canvas()
         x, y = mecanique.position_aleatoire(largeur, hauteur, self.taille)
         self.placer_cible(x, y)
+
     def clic(self, evenement):
-        if isinstance(self.cible, list):
-            touchee = any(
-                mecanique.cible_touchee(self.canvas, identifiant, evenement.x, evenement.y)
-                for identifiant in self.cible
-            )
-        else:
-            touchee = mecanique.cible_touchee(
-                self.canvas, self.cible, evenement.x, evenement.y
-            )
+        touchee = any(
+            mecanique.cible_touchee(self.canvas, identifiant, evenement.x, evenement.y)
+            for identifiant in self.identifiants_cible()
+        )
         if self.partie_active and touchee:
             self.score += 1
             self.maj_infos()
@@ -234,8 +231,3 @@ class Jeu:
     def retour_menu(self):
         self.maj_record()
         self.afficher(self.accueil)
-
-
-
-
-
